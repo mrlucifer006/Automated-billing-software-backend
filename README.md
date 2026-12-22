@@ -1,42 +1,55 @@
-
 # Automated Billing Software
 
-## Overview
-Created by the students of CSE - C 1st year, this Python-based billing system uses pandas (2.2.3) to manage CSV files, which serves as a database. In also includes error handling for some cases where certain database files which do not exist.  This system uses a menu-driven interface, where the users can choose the options to perform different functions.  The admin and employee functions handle user authentication and authorization, ensuring only authorized users can access specific features. The code uses pandas library to manage data storage and retrieval. Split into support.py (backend) and main_code.py (CLI).  The assmodule1 module is likely a custom module that contains function for data management such as add_data, update_data, del_data, display_data, check_admin and check_employee.  Overall this code provides a basic framework for managing data and user authentication in a simple database system.Run with Python 3.13.3 and pandas.  See README to contribute.
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-2.2.3-150458?logo=pandas&logoColor=white)
+![License](https://img.shields.io/badge/License-Unlicense-blue)
 
-## Features
-- **Admins:** Add employees, manage products (add, update, delete, view).
-- **Employees:** Add, update, and view products.
-- **Customers:** Browse products, add to cart, generate bills (18% tax, 10% discount for totals over ₹1000).
-- **Data Storage:** Uses CSV files (`database.csv`, `admin.csv`, `employee.csv`).
-- **Modular Design:** Backend (`support.py`) and CLI (`main_code.py`).
+A menu-driven billing program for the terminal. Admins manage staff and products, employees maintain the catalogue, and customers fill a cart and get a bill with tax and discount. Built as a first-year team project by CSE-C students, with pandas and CSV files as the data store.
 
-## Requirements
-- Python 3.13.3
-- pandas 2.2.3
+## Key features
 
-## Installation
-1. Clone the repository:
-   ```
-   https://github.com/mrlucifer006/Automated-billing-software-backend
-   ```
-2. Install dependencies:
-   ```
-   pip install pandas==2.2.3
-   ```
-3. Ensure Python 3.13.3 is installed.
+- **Three roles:** admin, employee and customer menus.
+- **Product management:** admins add, update, delete and view products; employees add, update and view them.
+- **Staff management:** admins can add employee accounts.
+- **Shopping cart:** customers add products by item number and review the cart.
+- **Billing:** 18% tax, and a 10% discount when the cart total is above ₹1000.
 
-## Usage
-1. Run the main script:
-   ```
-   python main_code.py
-   ```
-2. Choose a user type (Admin/Employee/Customer) and follow the prompts to interact with the system.
+## Tech stack
+
+Python, pandas, and CSV files. It needs Python 3.12 or newer because of the f-string syntax used in `support.py`; it was written on 3.13.3.
+
+## Project structure
+
+```text
+├── main_code.py     # menus and program flow for each role
+├── support.py       # reads and writes the CSV files, checks logins
+├── database.csv     # products (item_name, price)
+├── admin.csv        # admin accounts
+└── employee.csv     # employee accounts
+```
+
+## Quick start
+
+```bash
+git clone https://github.com/mrlucifer006/Automated-billing-software-backend.git
+cd Automated-billing-software-backend
+pip install pandas==2.2.3
+python main_code.py
+```
+
+Choose Admin, Employee or Customer and follow the prompts. The program clears the screen with the Windows `cls` command; on Linux and macOS it still runs, but the screen isn't cleared.
+
+## Known limitations
+
+- Logins are stored as plain text, so use sample credentials only.
+- The login check stops at the first row, so only the first admin and the first employee account can sign in.
+- New products are numbered by row count, which can overwrite an existing item if the numbering in `database.csv` has gaps.
+- There are no automated tests.
 
 ## Contributing
-- Fork the repository and create a pull request with your changes.
-- Report issues or suggest features via the Issues tab.
-- Ensure code follows Python best practices and includes comments for clarity.
+
+Issues and pull requests are welcome.
 
 ## License
-MIT License - feel free to use, modify, and distribute this project.
+
+Released into the public domain under [the Unlicense](LICENSE).
